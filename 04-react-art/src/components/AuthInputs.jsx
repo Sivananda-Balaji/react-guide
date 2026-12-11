@@ -3,13 +3,6 @@ import { styled } from "styled-components";
 import Button from "./Button";
 import CustomInput from "./CustomInput";
 
-const ControlContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-`;
-
 const ActionContainer = styled.div`
   display: flex;
   justify-content: flex-end;
@@ -37,8 +30,11 @@ export default function AuthInputs() {
   const passwordNotValid = submitted && enteredPassword.trim().length < 6;
 
   return (
-    <div id="auth-inputs">
-      <ControlContainer>
+    <div
+      id="auth-inputs"
+      className="w-full max-w-sm p-8 mx-auto rounded shadow-md bg-linear-to-b from-stone-500 to-stone-700"
+    >
+      <div className="flex flex-col gap-2 mb-6">
         <CustomInput
           name="Email"
           type="email"
@@ -54,13 +50,13 @@ export default function AuthInputs() {
             handleInputChange("password", event.target.value)
           }
         />
-      </ControlContainer>
-      <ActionContainer>
-        <button type="button" className="text-button">
+      </div>
+      <div className="flex justify-end gap-4">
+        <button type="button" className="text-amber-400 hover:text-amber-500">
           Create a new account
         </button>
         <Button onClick={handleLogin}>Sign In</Button>
-      </ActionContainer>
+      </div>
     </div>
   );
 }
